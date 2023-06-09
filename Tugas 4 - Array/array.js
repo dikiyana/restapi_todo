@@ -39,5 +39,7 @@ function balikKata(input) {
   console.log(balikKata("kasur rusak"));
   console.log(balikKata("haji ijah"));
   console.log(balikKata("I am Sanbers"));
+
+  
   
   
