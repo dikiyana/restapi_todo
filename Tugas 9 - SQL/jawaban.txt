@@ -1,0 +1,66 @@
+Soal 1 - Membuat Database
+CREATE DATABASE library;
+
+Soal 2 - Membuat Table di Dalam Database
+-users
+CREATE TABLE users (
+    id int(6) PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
+-categories
+CREATE TABLE categories (
+    id int(6) PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(255) NOT NULL
+);
+-books
+CREATE TABLE books (
+    id int(6) PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(255) NOT NULL,
+    summary TEXT(255) NOT NULL,
+    stock int(6) NOT NULL,
+    category_id int(6) NOT NULL,
+    FOREIGN KEY (category_id) REFERENCES categories(id)
+);
+
+Soal 3 - Memasukkan Data pada Table
+-users
+INSERT INTO users(name, email, password)
+VALUES ("John Doe", "john@doe.com", "john123");
+INSERT INTO users(name, email, password)
+VALUES ("Jane Doe", "jane@doe.com", "jenita123");
+-categories
+INSERT INTO categories(name)
+VALUES ("Novel"), ("Manga"), ("Comic"), ("History"), ("IT");
+-books
+INSERT INTO books(title, summary, stock, category_id)
+VALUES ("One piece", "The series focuses on Monkey D Luffy, a young man made of rubber", 50, 2),
+       ("Laskar Pelangi", "Belitung is known for its richness in tin, making it one of Indonesia's richest islands", 25, 1),
+       ("Diki", "Mitsuha Miyamizu, a high school girl living in the fictional town of Itomori in Gifu Prefecture's", 15, 2);
+
+Soal 4 - Mengambil Data dari Database
+- Mengambil data users
+SELECT id, name, email FROM `users` WHERE 1;
+- Mengambil data Books
+SELECT * FROM `books` 
+WHERE stock > 20;
+SELECT * from `books` 
+WHERE title LIKE '%one%';
+- Menampilkan data items books dengan categories
+SELECT 
+    a.title,
+    a.summary,
+    a.stock,
+    a.category_id,
+    b.name
+FROM books a LEFT JOIN categories b
+ON a.category_id = b.id;
+
+Soal 5 - Mengubah Data dari Database
+UPDATE `books`
+SET stock = 30
+WHERE title = "One Piece";
+	
+    
+    
