@@ -1,0 +1,42 @@
+'use strict';
+
+const Database = use('Database');
+
+class MigrationRunner {
+  async run() {
+    try {
+      await Database.raw('SET FOREIGN_KEY_CHECKS=0');
+
+      // Menjalankan migrasi
+      await this.runMigration();
+
+      await Database.raw('SET FOREIGN_KEY_CHECKS=1');
+
+      console.log('Migration completed successfully.');
+      process.exit(0);
+    } catch (error) {
+      console.error('Migration failed:', error);
+      process.exit(1);
+    }
+  }
+
+  async runMigration() {
+    try {
+      const migrations = await Database.migrate.list();
+
+      if (migrations.length > 0) {
+        for (const migration of migrations) {
+          await Database.migrate.up(migration.name);
+          console.log(`Migrated: ${migration.name}`);
+        }
+      } else {
+        console.log('No migrations to run.');
+      }
+    } catch (error) {
+      throw error;
+    }
+  }
+}
+
+const migrationRunner = new MigrationRunner();
+migrationRunner.run();
